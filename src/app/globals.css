@@ -2,26 +2,162 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --foreground: #111111;
+    --surface: #ffffff;
+    --surface-alt: #f5f5f5;
+    --border: #e5e5e5;
+    --muted: #888888;
+  }
+
+  .dark {
+    --background: #000000;
+    --foreground: #f5f5f5;
+    --surface: #0a0a0a;
+    --surface-alt: #111111;
+    --border: #222222;
+    --muted: #666666;
+  }
+
+  body {
+    color: var(--foreground);
+    background: var(--background);
+  }
+
+  * {
+    border-color: var(--border);
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .timeline-grid {
+    display: grid;
+    grid-template-rows: repeat(48, theme(spacing.timeline-slot));
+  }
+
+  .schedule-card {
+    @apply cursor-pointer overflow-hidden rounded-[2px] border px-2 py-1 text-left text-xs transition-shadow;
+    @apply hover:shadow-[0_1px_3px_rgba(0,0,0,0.08)];
+  }
+
+  .input-base {
+    @apply rounded-[2px] border bg-[var(--surface)] px-4 py-2 text-sm;
+    @apply placeholder:text-[var(--muted)] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-primary-500;
+  }
+
+  .btn-primary {
+    @apply rounded-[2px] bg-primary-600 px-4 py-2 text-sm font-medium text-white;
+    @apply hover:bg-primary-700 active:bg-primary-800;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+    @apply disabled:cursor-not-allowed disabled:opacity-50;
+    @apply transition-colors;
+  }
+
+  .btn-secondary {
+    @apply rounded-[2px] border bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--foreground)];
+    @apply hover:bg-[var(--surface-alt)];
+    @apply transition-colors;
+  }
+
+  .preview-area {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+  }
+
+  .preview-area.expanded {
+    max-height: 300px;
+    opacity: 1;
+  }
+
+  .parse-tag {
+    @apply inline-flex items-center gap-1 rounded-[2px] border px-2 py-1 text-xs;
+    @apply cursor-pointer transition-colors;
+    @apply hover:bg-[var(--surface-alt)];
+  }
+
+  .parse-tag-uncertain {
+    @apply border-amber-300 bg-amber-50 text-amber-900;
+    @apply dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-200;
+  }
+
+  .confidence-badge {
+    @apply ml-1 rounded-[2px] bg-amber-100 px-1 py-0.5 text-[10px] font-medium text-amber-700;
+    @apply dark:bg-amber-900/50 dark:text-amber-300;
+  }
+
+  .todo-item {
+    @apply flex items-center gap-2 rounded-[2px] border px-3 py-2 text-sm transition-colors;
+    @apply hover:bg-[var(--surface-alt)];
+  }
+
+  .todo-item-done {
+    @apply opacity-50;
+  }
+
+  .priority-dot {
+    @apply h-2 w-2 flex-shrink-0 rounded-full;
+  }
+
+  .priority-high {
+    @apply bg-red-500;
+  }
+
+  .priority-medium {
+    @apply bg-amber-500;
+  }
+
+  .priority-low {
+    @apply bg-gray-400;
+  }
+
+  .scheduled-tag {
+    @apply inline-flex items-center gap-0.5 rounded-[2px] bg-primary-50 px-1.5 py-0.5 text-[10px] text-primary-600;
+    @apply dark:bg-primary-950/30 dark:text-primary-400;
+  }
+
+  .preview-area-sidebar {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+  }
+
+  .preview-area-sidebar.expanded {
+    max-height: 400px;
+    opacity: 1;
+    overflow-y: auto;
+  }
+
+  .drop-zone-active {
+    @apply border-2 border-dashed border-primary-400 bg-primary-50/50;
+    @apply dark:border-primary-600 dark:bg-primary-950/20;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: 3px;
   }
 }
